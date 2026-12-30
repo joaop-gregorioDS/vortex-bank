@@ -5,3 +5,6 @@
 **/obj
 web/node_modules
 web/dist
+**/node_modules
+**/.angular
+web-angular/dist

@@ -1,0 +1,5 @@
+{
+  "/api/auth": { "target": "http://127.0.0.1:5081", "changeOrigin": true, "pathRewrite": { "^/api/auth": "" } },
+  "/api/transactions": { "target": "http://127.0.0.1:5082", "changeOrigin": true, "pathRewrite": { "^/api/transactions": "" } },
+  "/swagger": { "target": "http://127.0.0.1:8080", "changeOrigin": true }
+}

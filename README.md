@@ -12,14 +12,14 @@
 ![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
 ![.NET 10](https://img.shields.io/badge/.NET%2010-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)
-![React 19](https://img.shields.io/badge/React%2019-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Angular 22](https://img.shields.io/badge/Angular%2022-DD0031?style=for-the-badge&logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL%2016-336791?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Redis 7](https://img.shields.io/badge/Redis%207-DC382D?style=for-the-badge&logo=redis&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 Plataforma bancária digital e motor transacional de alta fidelidade desenvolvido como **Monorepo Unificado**:
-- 🌐 **Web SPA:** React 19 + TypeScript + Vite em produção na nuvem.
+- 🌐 **Web SPA:** Angular 22 + TypeScript (`web-angular/`).
 - 📱 **Mobile Nativo Android:** Aplicativo nativo em **Kotlin + Jetpack Compose + Material 3** conectado diretamente à nuvem de produção.
 - 🍎 **Mobile Nativo iOS:** Aplicativo nativo em **Swift + SwiftUI** para iPhone conectado diretamente à nuvem de produção.
 - 💻 **Desktop Nativo:** Aplicativo Windows de alta performance em **Tauri 2 (Rust) + React 19**.
@@ -53,7 +53,8 @@ vortex-bank/
 ├── desktop/            # Aplicativo Desktop Nativo Windows (Tauri 2 + Rust + React 19)
 │   ├── src/                     # Telas do Desktop (Login, Pix, Extrato, Cartões, Invest)
 │   └── src-tauri/               # Backend nativo Rust (processo de comunicação segura)
-├── web/                # Frontend Web SPA (React 19 + Vite)
+├── web-angular/        # Frontend Web SPA (Angular 22)
+├── web/                # Frontend Web anterior (React 19 + Vite), mantido até a troca ser validada
 ├── tests/              # Bateria de testes automatizados (.NET xUnit + Testcontainers)
 ├── docker/             # Configurações de containerização, Nginx Gateway e deploy VPS
 └── Bankcore.slnx       # Solução moderna .NET 10
@@ -81,8 +82,8 @@ vortex-bank/
 - **Aplicativo Desktop Nativo (`desktop`):**
   - Construído com **Tauri 2** e **Rust**, garantindo baixíssimo consumo de memória RAM (< 40 MB).
   - Janela nativa com barra lateral fixa, atalhos rápidos e acesso ao Swagger.
-- **Frontend SPA Bancário Moderno (`web`):**
-  - Desenvolvido em **React 19** com **TypeScript** e **Vite**.
+- **Frontend SPA Bancário Moderno (`web-angular`):**
+  - Desenvolvido em **Angular 22** com componentes standalone, signals e Signal Forms.
   - Dashboard financeiro responsivo com extrato, Pix, cartões e investimentos.
   - Geração e exportação nativa de comprovantes e extrato em PDF client-side (`jsPDF`).
 - **Titulares de Demonstração em Todas as Plataformas:**
@@ -137,10 +138,13 @@ dotnet run --project src/Services/TransactionsService/Api/Bankcore.Transactions.
 
 ### 3. Iniciar o Frontend Web (Navegador)
 ```bash
-cd web
+# Node 22.22.3+ ou 24.15+
+cd web-angular
 npm install
-npm run dev
-# Acesse: http://localhost:5173
+npm start
+# Acesse: http://localhost:4200
+npm test          # testes unitários
+npm run e2e       # fluxos no navegador, com as APIs em :5081 e :5082
 ```
 
 ### 4. Iniciar o Aplicativo Desktop (Tauri)
