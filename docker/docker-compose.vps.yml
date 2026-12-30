@@ -1,7 +1,7 @@
 name: vortexbank
 
 services:
-  # 1. Gateway Nginx & Frontend SPA React 19
+  # 1. Gateway Nginx & Frontend SPA Angular
   gateway:
     build:
       context: ..

@@ -1,14 +1,14 @@
-# Estágio 1: Build da aplicação Frontend SPA (React 19 + TypeScript + Vite)
-FROM node:20-alpine AS build-web
+# Estágio 1: Build da aplicação Frontend SPA (Angular 22)
+FROM node:24-alpine AS build-web
 WORKDIR /app
-COPY web/package*.json ./
+COPY web-angular/package*.json ./
 RUN npm ci
-COPY web/ ./
+COPY web-angular/ ./
 RUN npm run build
 
 # Estágio 2: Nginx Gateway de Produção
 FROM nginx:1.27-alpine
-COPY --from=build-web /app/dist /usr/share/nginx/html
+COPY --from=build-web /app/dist/web-angular/browser /usr/share/nginx/html
 COPY docker/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY docker/nginx/includes /etc/nginx/includes
