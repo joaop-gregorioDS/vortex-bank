@@ -47,7 +47,7 @@ test('entra, mantém a sessão ao recarregar, percorre as áreas e sai', async (
   }
 
   await page.getByRole('button', { name: 'Sair' }).click();
-  await expect(page.getByRole('heading', { name: /Da ideia/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /ambiente bancário completo/ })).toBeVisible();
   await page.goto('/app');
   await expect(page).toHaveURL(/\/entrar$/);
   expect(errors).toEqual([]);

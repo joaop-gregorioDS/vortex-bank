@@ -9,33 +9,43 @@ import { Shield } from '../shared/shield';
   selector: 'app-login',
   imports: [Shield, InitialsPipe],
   template: `
-    <main id="conteudo" class="login-screen">
-      <section class="login-card">
-        <div class="mark-box"><app-shield light /></div>
-        <h1>Vortex<span>Bank</span></h1>
-        <p class="sub">Web banking de varejo e ledger de partidas dobradas</p>
-        <span class="badge">PORTFÓLIO / LABORATÓRIO DE DEMONSTRAÇÃO</span>
-        <p class="muted gap-top">Contas de um clique</p>
-        <div class="one-click">
+    <main id="conteudo" class="entry">
+      <section class="entry-about" aria-labelledby="about-title">
+        <div class="entry-brand">
+          <span class="entry-mark"><app-shield light /></span>
+          <span><strong>Vortex Bank</strong><small>MVP · VORTEX SOFTWARE</small></span>
+        </div>
+        <h1 id="about-title">Um ambiente bancário completo, em forma de protótipo.</h1>
+        <p>
+          O Vortex Bank é um MVP que simula um banco de varejo de ponta a ponta: conta, Pix,
+          boleto, cartões, extrato e uma vitrine de investimentos, com as operações gravadas em um
+          livro-razão de partidas dobradas.
+        </p>
+        <ul>
+          <li>Rotas de API reais em C# / .NET 10 e ASP.NET Core</li>
+          <li>Banco de dados PostgreSQL, com cache em Redis</li>
+          <li>Sessão com token assinado (ECDsa P-256) e cookie HttpOnly</li>
+          <li>Hospedado em servidor próprio, com Docker e Nginx</li>
+        </ul>
+        <p class="entry-stack">Angular 22 · C# / .NET 10 · PostgreSQL · Redis</p>
+        <p class="entry-links">
+          <a href="https://www.vortexsoftware.tech/">Site da Vortex Software</a>
+          <a href="https://github.com/joaop-gregorioDS/vortex-bank" target="_blank" rel="noopener noreferrer">Código no GitHub</a>
+        </p>
+      </section>
+      <section class="entry-card" aria-labelledby="enter-title">
+        <h2 id="enter-title">Entrar</h2>
+        <p class="muted">Escolha um cliente fictício. Um clique abre a conta.</p>
+        <div class="entry-people">
           @for (demo of demos; track demo.cpf) {
-            <button
-              class="persona"
-              type="button"
-              [disabled]="busy()"
-              (click)="enter(demo.email, demo.password)"
-            >
+            <button class="persona" type="button" [disabled]="busy()" (click)="enter(demo.email, demo.password)">
               <span class="avatar">{{ demo.name | initials }}</span>
-              <span
-                ><strong>{{ demo.name }}</strong
-                ><small>{{ demo.cpf }}</small></span
-              >
+              <span><strong>{{ demo.name }}</strong><small>CPF {{ demo.cpf }}</small></span>
             </button>
           }
         </div>
-        @if (error()) {
-          <p class="error" role="alert">{{ error() }}</p>
-        }
-        <p class="fine">versão 1.0 · Vortex Software</p>
+        @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+        <p class="fine">Ambiente de demonstração com dados 100% fictícios. Nenhum valor é real.</p>
       </section>
     </main>
   `,
@@ -47,18 +57,8 @@ export class Login {
   protected readonly busy = signal(false);
   // Contas públicas de demonstração, semeadas pelo AuthService.
   protected readonly demos = [
-    {
-      name: 'Ana Ribeiro',
-      email: 'ana.ribeiro@vortexbank.demo',
-      password: 'Ana-demo-2026',
-      cpf: '390.533.447-05',
-    },
-    {
-      name: 'Bruno Lima',
-      email: 'bruno.lima@vortexbank.demo',
-      password: 'Bruno-demo-2026',
-      cpf: '529.982.247-25',
-    },
+    { name: 'Ana Ribeiro', email: 'ana.ribeiro@vortexbank.demo', password: 'Ana-demo-2026', cpf: '390.533.447-05' },
+    { name: 'Bruno Lima', email: 'bruno.lima@vortexbank.demo', password: 'Bruno-demo-2026', cpf: '529.982.247-25' },
   ];
 
   protected async enter(email: string, password: string) {
