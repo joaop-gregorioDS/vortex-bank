@@ -4,7 +4,7 @@ import { authGuard } from './core/auth.guard';
 const pix = () => import('./features/pix').then((m) => m.Pix);
 
 export const routes: Routes = [
-  { path: '', loadComponent: () => import('./features/landing').then((m) => m.Landing) },
+  { path: '', pathMatch: 'full', redirectTo: 'entrar' },
   { path: 'entrar', loadComponent: () => import('./features/login').then((m) => m.Login) },
   { path: 'cadastro', loadComponent: () => import('./features/signup').then((m) => m.Signup) },
   {
